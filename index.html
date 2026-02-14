@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mission Saint-Valentin ❤️</title>
+<style>
+/* ===== FOND ET BODY ===== */
+body {
+    margin:0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+    overflow-x: hidden;
+    color: white;
+    text-align: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* ===== ANIMATION COEURS ===== */
+@keyframes floatHearts {
+  0% {transform: translateY(0) scale(1);}
+  50% {transform: translateY(-20px) scale(1.1);}
+  100% {transform: translateY(0) scale(1);}
+}
+.heart {
+    position: absolute;
+    color: rgba(255, 0, 102, 0.7);
+    font-size: 30px;
+    animation: floatHearts 3s infinite ease-in-out;
+}
+
+/* ===== FEUX D'ARTIFICE ===== */
+@keyframes fireworks {
+  0% {opacity: 0; transform: scale(0);}
+  50% {opacity: 1; transform: scale(1.5);}
+  100% {opacity: 0; transform: scale(2);}
+}
+.firework {
+    position: absolute;
+    font-size: 30px;
+    animation: fireworks 1.5s ease-out forwards;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    background: rgba(0,0,0,0.3);
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    max-width: 500px;
+    width: 90%;
+}
+
+/* ===== BOUTONS ===== */
+button {
+    padding: 15px 35px;
+    font-size: 18px;
+    margin: 15px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+.yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+.no {
+    background: #a0a0a0;
+    color: white;
+}
+.no:hover {
+    transform: scale(1.1);
+}
+
+/* ===== IMAGE ===== */
+img {
+    max-width: 80%;
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+/* ===== INPUT ===== */
+input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    width: 70%;
+    margin-top: 15px;
+}
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- COEURS ANIMÉS -->
+<div class="heart" style="left:10%;">❤️</div>
+<div class="heart" style="left:30%; animation-delay:0.5s;">💖</div>
+<div class="heart" style="left:50%; animation-delay:1s;">❤️</div>
+<div class="heart" style="left:70%; animation-delay:1.5s;">💖</div>
+<div class="heart" style="left:90%; animation-delay:2s;">❤️</div>
+
+<!-- PAGE 1 : QUESTION IDENTITÉ -->
+<div class="container" id="question1">
+<h1>Es-tu Léonie Chassigneux ?</h1>
+<button class="yes" onclick="nextQuestion1()">Oui</button>
+<button class="no" onclick="alert('Mauvaise réponse 😏')">Non</button>
+</div>
+
+<!-- PAGE 2 : PRÉPARATION -->
+<div class="container hidden" id="question2">
+<h1>Es-tu prête ?</h1>
+<button class="yes" onclick="startGame()">Oui</button>
+<button class="no" onclick="alert('Mauvaise réponse 😏')">Non</button>
+</div>
+
+<!-- PAGE DU JEU -->
+<div class="container hidden" id="game">
+<h2 id="missionTitle">Première énigme</h2>
+<img id="missionImage" src="photo1.jpg">
+<p id="missionText">
+Je suis l’endroit où l’on se retrouve fatigués...<br>
+Où les films commencent mais ne finissent pas toujours...<br>
+Cherche-moi là où nos soirées deviennent des souvenirs.
+</p>
+
+<input type="text" id="answer" placeholder="Ta réponse ici">
+<br>
+<button onclick="checkAnswer()">Valider</button>
+</div>
+
+<script>
+let mission = 1;
+
+// Première question validée
+function nextQuestion1(){
+    document.getElementById("question1").classList.add("hidden");
+    document.getElementById("question2").classList.remove("hidden");
+}
+
+// Deuxième question validée → démarrage jeu
+function startGame(){
+    document.getElementById("question2").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+}
+
+// Vérification réponses
+function checkAnswer(){
+    let answer = document.getElementById("answer").value.toLowerCase();
+
+    if(mission === 1 && answer.includes("canapé")){
+        mission = 2;
+        nextMission();
+    }
+    else if(mission === 2 && answer.includes("miroir")){
+        mission = 3;
+        nextMission();
+    }
+    else if(mission === 3 && answer.includes("cuisine")){
+        showFinal();
+    }
+    else{
+        alert("Mauvaise réponse 😏 Réfléchis encore.");
+    }
+}
+
+// Missions suivantes
+function nextMission(){
+    if(mission === 2){
+        document.getElementById("missionTitle").innerText = "Deuxième énigme";
+        document.getElementById("missionImage").src = "photo2.jpg";
+        document.getElementById("missionText").innerHTML =
+        "Je reflète ce que tu es...<br>Cherche là où l’on se prépare avant de briller.";
+        document.getElementById("answer").value = "";
+    }
+    if(mission === 3){
+        document.getElementById("missionTitle").innerText = "Troisième énigme";
+        document.getElementById("missionImage").src = "photo3.jpg";
+        document.getElementById("missionText").innerHTML =
+        "C’est ici que naissent les petits-déjeuners pressés...<br>Cherche là où la chaleur transforme tout.";
+        document.getElementById("answer").value = "";
+    }
+}
+
+// FIN DU JEU
+function showFinal(){
+    document.getElementById("game").innerHTML = `
+        <h1>🎉 Félicitations 🎉</h1>
+        <p>Le vrai cadeau est juste derrière toi ❤️</p>
+        <p>Ce site a été fait spécialement pour toi. Merci le meilleur chéri du monde 😍</p>
+    `;
+
+    // Ajouter feux d'artifice
+    for(let i=0;i<30;i++){
+        let f = document.createElement("div");
+        f.classList.add("firework");
+        f.style.left = Math.random()*90 + "%";
+        f.style.top = Math.random()*50 + "%";
+        f.style.color = `hsl(${Math.random()*360}, 100%, 75%)`;
+        f.innerHTML = "🎆";
+        document.body.appendChild(f);
+        setTimeout(()=> f.remove(), 1500);
+    }
+}
+</script>
+
+</body>
+</html>
